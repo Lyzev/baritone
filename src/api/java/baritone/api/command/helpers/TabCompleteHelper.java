@@ -298,6 +298,7 @@ public class TabCompleteHelper {
     public TabCompleteHelper addToggleableSettings() {
         return append(
                 BaritoneAPI.getSettings().getAllValuesByType(Boolean.class).stream()
+                        .filter(setting -> !setting.isJavaOnly())
                         .map(Settings.Setting::getName)
                         .sorted(String.CASE_INSENSITIVE_ORDER)
         );
